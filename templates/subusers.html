@@ -316,6 +316,8 @@
 
                         const card = document.createElement('div');
                         card.className = 'card-student';
+                        card.style.cursor = 'pointer';
+                        card.onclick = () => openAnalyticsModal(u);
 
                         // Icon button style
                         const btnColor = isActive ? 'var(--text-secondary)' : 'var(--primary-color)';
@@ -323,12 +325,12 @@
 
                         card.innerHTML = `
                     <div style="display: flex; align-items: center; gap: 0.5rem;">
-                        <button onclick='openEditSubUserModal(${JSON.stringify(u)})' 
+                        <button onclick='event.stopPropagation(); openEditSubUserModal(${JSON.stringify(u)})' 
                             class="btn-bubble btn-bubble-blue" 
                             style="padding: 0.4rem 1rem; font-size: 0.85rem;">
                         Editar
                     </button>
-                    <button onclick='openAnalyticsModal(${JSON.stringify(u)})' 
+                    <button onclick='event.stopPropagation(); openAnalyticsModal(${JSON.stringify(u)})' 
                             class="btn-bubble btn-bubble-orange" 
                             style="padding: 0.4rem 1rem; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem;">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
