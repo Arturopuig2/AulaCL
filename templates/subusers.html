@@ -328,22 +328,22 @@
                         <button onclick='event.stopPropagation(); openEditSubUserModal(${JSON.stringify(u)})' 
                             class="btn-bubble btn-bubble-blue" 
                             style="padding: 0.4rem 1rem; font-size: 0.85rem;">
-                        Editar
-                    </button>
-                    <button onclick='event.stopPropagation(); openAnalyticsModal(${JSON.stringify(u)})' 
-                            class="btn-bubble btn-bubble-orange" 
-                            style="padding: 0.4rem 1rem; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem;">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
-                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
-                            <polyline points="17 6 23 6 23 12"></polyline>
-                        </svg>
-                        Progreso
-                    </button>
+                            Editar
+                        </button>
                         <h3 style="margin: 0 0.5rem; font-size: 1.2rem;">${u.name}</h3>
                         ${u.login_code_display ? `<span style="font-family: monospace; letter-spacing: 1px; background: #F1F5F9; padding: 0.3rem 0.8rem; border-radius: 50px; font-size: 0.9rem; color: #64748B; border: 2px solid #E2E8F0;">${u.login_code_display}</span>` : ''}
                     </div>
-                    <div>
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
                         ${statusHtml}
+                        <button onclick='event.stopPropagation(); openAnalyticsModal(${JSON.stringify(u)})' 
+                                class="btn-bubble btn-bubble-orange" 
+                                style="padding: 0.4rem 1rem; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem;">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                <polyline points="17 6 23 6 23 12"></polyline>
+                            </svg>
+                            Progreso
+                        </button>
                     </div>
                 `;
                         container.appendChild(card);
